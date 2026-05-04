@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pastebin-scanner-worker
+  labels:
+    app: pastebin-scanner-worker
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: pastebin-scanner-worker
+  template:
+    metadata:
+      labels:
+        app: pastebin-scanner-worker
+    spec:
+      containers:
+        - name: scanner-worker
+          image: ghcr.io/hemantkgupta/distributed-design-pastebin-scanner:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: PASTEBIN_SCAN_QUEUE
+              value: paste-scan-requests
+            - name: PASTEBIN_SCANNER_MODE
+              value: async-verdict

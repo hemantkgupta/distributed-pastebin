@@ -1,0 +1,10 @@
+rootProject.name = 'distributed-design-pastebin'
+
+include 'design-pastebin-common'
+include 'design-pastebin-id'
+include 'design-pastebin-content'
+include 'design-pastebin-metadata'
+include 'design-pastebin-cache'
+include 'design-pastebin-abuse'
+include 'design-pastebin-security'
+include 'design-pastebin-node'

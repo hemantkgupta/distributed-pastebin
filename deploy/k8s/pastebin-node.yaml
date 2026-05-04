@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pastebin-node
+  labels:
+    app: pastebin-node
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: pastebin-node
+  template:
+    metadata:
+      labels:
+        app: pastebin-node
+    spec:
+      containers:
+        - name: pastebin-node
+          image: ghcr.io/hemantkgupta/distributed-design-pastebin:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PASTEBIN_METADATA_BACKEND
+              value: spanner
+            - name: PASTEBIN_CONTENT_BACKEND
+              value: gcs
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pastebin-node
+spec:
+  type: ClusterIP
+  selector:
+    app: pastebin-node
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

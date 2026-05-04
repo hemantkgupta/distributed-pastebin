@@ -1,0 +1,10 @@
+services:
+  pastebin-node:
+    image: eclipse-temurin:17
+    command: ["java", "-version"]
+    working_dir: /workspace
+    volumes:
+      - .:/workspace:ro
+    environment:
+      PASTEBIN_METADATA_BACKEND: in-memory
+      PASTEBIN_CONTENT_BACKEND: in-memory
